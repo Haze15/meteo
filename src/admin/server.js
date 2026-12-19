@@ -75,8 +75,15 @@ $('logout').onclick = () => { try { sessionStorage.removeItem('ghTok'); localSto
 
 async function start() {
   lockUI('wait', 'Connexion au serveur…');
-  try { const a = await ghGet('admin.json', TOK || undefined); ADM = a ? JSON.parse(a.text) : null; }
-  catch (e) { lockUI('wait', 'Serveur injoignable. Vérifie la connexion Internet, puis recharge la page.'); return; }
+  const read = () => ghGet('admin.json', TOK || undefined);
+  try {
+    let a; try { a = await read(); }
+    catch (e) {   // jeton gardé sur l'appareil mais révoqué ou régénéré : on l'oublie et on relit sans
+      if (!TOK || !/ 401/.test(e.message)) throw e;
+      TOK = ''; try { sessionStorage.removeItem('ghTok'); localStorage.removeItem('ghTok'); } catch (x) {} a = await read();
+    }
+    ADM = a ? JSON.parse(a.text) : null;
+  } catch (e) { lockUI('wait', / 40[39]| 429/.test(e.message) ? 'GitHub limite les requêtes pour le moment. Réessaie dans quelques minutes.' : 'Serveur injoignable (' + e.message + '). Vérifie la connexion Internet, puis recharge la page.'); return; }
   if (!ADM) return lockUI('setup', 'Première connexion : colle le jeton GitHub qui donne accès au site, puis choisis le mot de passe de l\'admin.');
   if (TOK && await checkTok(TOK).catch(() => false)) { $('lock').hidden = true; return loadSrv(true); }
   TOK = ''; lockUI('login', 'Entre le mot de passe pour modifier l\'écran.');
