@@ -28,7 +28,7 @@ const SKY: Record<Sky, LucideIcon> = {clear: Sun, partly: CloudSun, cloudy: Clou
 export function WxIcon({code, day = true, size = 24, className = ''}: {code: number | null; day?: boolean; size?: number; className?: string}) {
   const s = codeSky(code);
   const I = !day && s === 'clear' ? Moon : SKY[s];
-  return <I size={size} className={'wx wx-' + s + ' ' + className} aria-hidden strokeWidth={1.75} />;
+  return <I size={size} className={'wx wx-' + s + (I === Moon ? ' wx-moon ' : ' ') + className} aria-hidden strokeWidth={1.75} />;
 }
 
 export const Loading = ({text = 'Chargement des données météo…'}: {text?: string}) =>

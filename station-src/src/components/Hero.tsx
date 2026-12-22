@@ -23,7 +23,7 @@ export function Hero() {
         </div>
         <WxIcon code={c.code} day={c.isDay} size={64} className="hero-ico" />
       </div>
-      <Signature kind={th.signature} value={t} unit={U.tempUnit(u)} />
+      <Signature key={th.id} kind={th.signature} value={t} unit={U.tempUnit(u)} />
       <p className="hero-desc">{codeText(c.code)}</p>
       <p className="hero-sub">
         Ressenti <b className="num">{U.temp(c.feelsLike, u)}°</b>
