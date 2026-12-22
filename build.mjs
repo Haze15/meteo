@@ -19,7 +19,7 @@ const DEV = process.argv.includes('--dev');
    morceau utilise ce qui a été déclaré avant lui. */
 const SCREEN = [
   'page/head.html',                 // <head>, polices, début du <style>
-  'css/themes-a.css', 'css/themes-b.css', 'css/themes-c.css', 'css/special.css',
+  'css/themes-a.css', 'css/themes-b.css', 'css/themes-c.css', 'css/special.css', 'css/transitions.css',
   'page/body.html',                 // fin du <style>, HTML de l'écran, début du <script>
   'screen/core.js',                 // réglages, météo, rendu (reçoit shared/config.js)
   'screen/engine.js',               // styles (HUD), cinématiques, priorités (reçoit screen/huds.js)
