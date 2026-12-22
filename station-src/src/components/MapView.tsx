@@ -25,9 +25,10 @@ export function MapView({zoom = 7, onMap, children}: {zoom?: number; onMap: (m: 
   useEffect(() => {
     const m = map.current; if (!m) return;
     base.current?.remove();
-    base.current = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {
-      subdomains: 'abcd', maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    // même fond que l'écran du lycée (Esri Canvas, sans clé)
+    base.current = L.tileLayer(`https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_${dark ? 'Dark' : 'Light'}_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+      maxNativeZoom: 16, maxZoom: 18,
+      attribution: 'Fond &copy; Esri, HERE, Garmin, &copy; OpenStreetMap',
     }).addTo(m);
     base.current.bringToBack();
   }, [dark, place.lat, place.lon]);
