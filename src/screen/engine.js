@@ -160,6 +160,8 @@ function applyHud(id) {
   curHud = id;
   HT = Object.assign({id}, HTD, sig || {}); HT.v = Object.assign({}, VD, (sig && sig.v) || {});
   stage.dataset.hud = sig ? id : 'glass'; stage.classList.toggle('sig', !!sig);
+  /* entrée animée propre au style (les styles à cinématique ont la leur) */
+  if (!first && !(sig && sig.cin)) { stage.classList.remove('hud-in'); void stage.offsetWidth; stage.classList.add('hud-in'); clearTimeout(applyHud.tin); applyHud.tin = setTimeout(() => stage.classList.remove('hud-in'), 1700); }
   const h = (!sig && HUDS.find(x => x[0] === id)) || HUDS[0], o = sig ? {} : h[2], st = stage.style;
   Object.values(HMAP).forEach(m => st.removeProperty(m[0])); ['--lc2', '--ll2', '--pl'].forEach(k => st.removeProperty(k));
   Object.keys(o).forEach(k => { const m = HMAP[k]; if (!m || o[k] == null) return; let v = o[k]; if (k === 'fnt' || k === 'tf' || k === 'nf' || k === 'lf') v = FONTS[v] || v; st.setProperty(m[0], m[1] ? v + m[1] : String(v)); });
