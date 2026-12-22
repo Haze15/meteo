@@ -1,0 +1,19 @@
+/* Suisse (minimal) : grille, noir sur papier, carré rouge */
+[data-theme=minimal] {
+  --bg: #f1efe9;
+  --fg: #111; --muted: #6b6b6b; --panel: #fff; --panel-solid: #fff; --panel-2: #f1efe9;
+  --line: #111; --accent: #e30613; --accent-fg: #fff; --c1: #111; --c2: #e30613; --c3: #8a8a8a; --c4: #e30613; --grid: #e2e0da;
+  --r: 0; --r-sm: 0; --shadow: none; --blur: none;
+  --font-head: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; --font-body: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; --font-num: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --num-w: 900; --head-w: 700; --ls-head: -.01em; --side-bg: #f1efe9; --in: in-slide;
+}
+@scope ([data-theme=minimal]) to ([data-theme]) {
+  .card { border-width: 0; border-top: 4px solid #111; }
+  .card-t { color: #111; letter-spacing: 0; text-transform: none; font-size: 15px; }
+  .big { letter-spacing: -.07em; }
+  .big small { color: var(--accent); }
+  .brand-dot { border-radius: 0; box-shadow: none; }
+  .hero::after { content: ""; position: absolute; right: 18px; bottom: 18px; width: 38px; height: 38px; background: var(--accent); }
+  .nav.on { background: #111; color: #fff; box-shadow: none; }
+  .wx { color: #111; }
+}

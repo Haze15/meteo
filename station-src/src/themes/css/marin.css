@@ -1,0 +1,14 @@
+/* Marin (hublot) : laiton, bleu profond, cordages */
+[data-theme=marin] {
+  --bg: radial-gradient(ellipse at 50% -20%, rgba(120,200,220,.25), transparent 50%), linear-gradient(#1b4555, #0f2c38 60%, #08202a);
+  --fg: #f3e7c9; --muted: #a9c1c6; --panel: rgba(10,34,44,.75); --panel-solid: #0f2c38; --panel-2: rgba(231,195,122,.07);
+  --line: #b8893a; --accent: #e7c37a; --accent-fg: #0f2c38; --c1: #e7c37a; --c2: #6ec6d8; --c3: #f3e7c9; --c4: #e5674a; --grid: rgba(231,195,122,.14);
+  --r: 18px; --r-sm: 10px; --bw: 3px; --shadow: 0 8px 20px rgba(0,0,0,.5), inset 0 0 0 2px rgba(0,0,0,.3); --blur: blur(3px);
+  --font-head: Oswald, sans-serif; --font-body: Oswald, sans-serif; --font-num: Oswald, sans-serif;
+  --num-w: 600; --head-w: 600; --ls-head: .06em; --case: uppercase; --side-bg: rgba(8,32,42,.85); --in: in-swing;
+}
+@scope ([data-theme=marin]) to ([data-theme]) {
+  .card { border-image: repeating-linear-gradient(45deg, #c9a15a 0 6px, #8a6420 6px 12px) 3; border-radius: 0; }
+  .card-t { color: var(--accent); } .card-t::before { content: "⚓ "; }
+  .hero .sig { justify-content: center; }
+}

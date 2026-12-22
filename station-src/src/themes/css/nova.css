@@ -1,0 +1,15 @@
+/* Supernova : nébuleuse, pulsar */
+[data-theme=nova] {
+  --bg: radial-gradient(circle at 50% 45%, rgba(255,255,255,.9) 0 1%, rgba(255,138,60,.6) 4%, rgba(200,40,122,.35) 14%, rgba(42,20,96,.6) 32%, #05030c 62%);
+  --fg: #fff; --muted: #d7b8ff; --panel: rgba(12,6,30,.6); --panel-solid: #120a2a; --panel-2: rgba(255,138,60,.08);
+  --line: rgba(255,138,60,.45); --accent: #ff8a3c; --accent-fg: #120a2a; --c1: #ff8a3c; --c2: #b46bff; --c3: #ffd36b; --c4: #ff3c7d; --grid: rgba(180,107,255,.15);
+  --r: 20px; --r-sm: 12px; --shadow: 0 0 30px rgba(200,40,122,.25); --blur: blur(10px);
+  --font-head: Orbitron, sans-serif; --font-body: Orbitron, sans-serif; --font-num: Orbitron, sans-serif;
+  --num-w: 400; --head-w: 600; --ls-head: .1em; --case: uppercase; --side-bg: rgba(5,3,12,.7); --in: in-zoom;
+}
+@scope ([data-theme=nova]) to ([data-theme]) {
+  :scope { font-size: 13px; }
+  .ring b { text-shadow: 0 0 20px var(--accent); }
+  .ring-a { stroke: var(--c2); } .ring-b { stroke: var(--accent); }
+  .metric-v { font-size: 20px; }
+}

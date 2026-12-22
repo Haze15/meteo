@@ -1,0 +1,16 @@
+/* Hologramme sci-fi : cyan, anneaux, balayage */
+[data-theme=scifi] {
+  --bg: radial-gradient(circle at 50% 30%, #0a3a68, #03101f 70%);
+  --fg: #c9f3ff; --muted: #5fb6d8; --panel: rgba(10,60,110,.28); --panel-solid: #06213d; --panel-2: rgba(127,224,255,.07);
+  --line: rgba(127,224,255,.45); --accent: #7fe0ff; --accent-fg: #03101f; --c1: #7fe0ff; --c2: #3d8bff; --c3: #b6f2ff; --c4: #ff7a59; --grid: rgba(127,224,255,.12);
+  --r: 4px; --r-sm: 2px; --shadow: 0 0 20px rgba(127,224,255,.12), inset 0 0 30px rgba(127,224,255,.06); --blur: blur(4px);
+  --font-head: Orbitron, sans-serif; --font-body: Orbitron, sans-serif; --font-num: Orbitron, sans-serif;
+  --num-w: 400; --head-w: 600; --ls-head: .12em; --case: uppercase; --side-bg: rgba(3,16,31,.8); --in: in-unfold;
+}
+@scope ([data-theme=scifi]) to ([data-theme]) {
+  :scope { font-size: 13px; }
+  .card { background-image: linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)); background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px; background-position: 0 0, 0 0, 100% 100%, 100% 100%; background-repeat: no-repeat; background-color: rgba(10,60,110,.28); }
+  .ring b, .big { text-shadow: 0 0 14px var(--accent); }
+  .wx { color: var(--accent); filter: drop-shadow(0 0 8px var(--accent)); }
+  .metric-v { font-size: 20px; }
+}

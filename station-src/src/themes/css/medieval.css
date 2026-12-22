@@ -1,0 +1,17 @@
+/* Grimoire médiéval : parchemin, or, lettrine, cire */
+[data-theme=medieval] {
+  --bg: radial-gradient(circle at 30% 20%, #5a3a1a, #2a1708 60%, #140b03);
+  --fg: #3b2410; --muted: #7a5a35; --panel: linear-gradient(#f3e3bd, #e6cf9c); --panel-solid: #efdcae; --panel-2: rgba(122,74,20,.1);
+  --line: #a07a3a; --accent: #8b1a10; --accent-fg: #f3e3bd; --c1: #8b1a10; --c2: #2f5a7a; --c3: #b8860b; --c4: #8b1a10; --grid: rgba(122,74,20,.2);
+  --r: 4px; --r-sm: 3px; --bw: 2px; --shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 0 40px rgba(122,74,20,.25); --blur: none;
+  --font-head: Cinzel, serif; --font-body: "EB Garamond", Georgia, serif; --font-num: Cinzel, serif;
+  --num-w: 700; --head-w: 700; --ls-head: .04em; --side-bg: linear-gradient(#2a1708, #1a0e04); --in: in-ink;
+}
+@scope ([data-theme=medieval]) to ([data-theme]) {
+  .side, .top { color: #f3d27a; --muted: #c9a764; --panel-2: rgba(243,210,122,.1); --panel: rgba(243,210,122,.15); }
+  .card { border-style: double; border-width: 4px; }
+  .card-t { color: var(--accent); font-family: Cinzel, serif; }
+  .hero-place::first-letter { font-size: 2em; color: var(--accent); float: left; line-height: .85; margin-right: 4px; font-family: UnifrakturMaguntia, Cinzel, serif; }
+  .hero::after { content: ""; position: absolute; right: 18px; bottom: 18px; width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d23a2a, #7a0e06); box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+  .wx { color: var(--accent); }
+}

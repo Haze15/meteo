@@ -1,0 +1,19 @@
+/* Cyberpunk : jaune néon, coins coupés, glitch */
+[data-theme=cyber] {
+  --bg: radial-gradient(circle at 80% 0%, rgba(255,0,170,.35), transparent 45%), radial-gradient(circle at 0% 100%, rgba(0,240,255,.25), transparent 50%), linear-gradient(135deg, #0b0820, #1a0630 60%, #2a0838);
+  --fg: #f4f1ff; --muted: #a49cc8; --panel: rgba(18,10,40,.82); --panel-solid: #140b2c; --panel-2: rgba(252,238,10,.06);
+  --line: rgba(252,238,10,.55); --accent: #fcee0a; --accent-fg: #0b0820;
+  --c1: #fcee0a; --c2: #00f0ff; --c3: #ff2a6d; --c4: #ff2a6d; --grid: rgba(0,240,255,.14);
+  --r: 0; --r-sm: 0; --shadow: 0 0 0 1px rgba(0,240,255,.15), 0 0 24px rgba(255,42,109,.15); --blur: none;
+  --font-head: Rajdhani, sans-serif; --font-body: Rajdhani, sans-serif; --font-num: Rajdhani, sans-serif;
+  --num-w: 700; --head-w: 700; --ls-head: .08em; --case: uppercase; --side-bg: rgba(11,8,32,.9); --in: in-glitch;
+}
+@scope ([data-theme=cyber]) to ([data-theme]) {
+  .card { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); border-left: 3px solid var(--accent); }
+  .card-t { color: var(--c2); } .card-t::before { content: "//"; color: var(--c3); }
+  .nav.on { box-shadow: inset 3px 0 0 var(--c3); color: var(--accent); }
+  .btn, .seg-ctl button.on { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+  .hero-place { text-shadow: 2px 0 var(--c3), -2px 0 var(--c2); }
+  .big, .glitch { color: var(--accent); text-shadow: 0 0 18px rgba(252,238,10,.5); }
+  .wx { color: var(--c2); filter: drop-shadow(0 0 6px var(--c2)); }
+}

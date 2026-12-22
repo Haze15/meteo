@@ -1,0 +1,28 @@
+/* Windows 95 : relief gris, barre de titre bleue */
+[data-theme=win95] {
+  --bg: #008080;
+  --fg: #000; --muted: #404040; --panel: #c0c0c0; --panel-solid: #c0c0c0; --panel-2: #fff;
+  --line: #808080; --accent: #000080; --accent-fg: #fff; --c1: #000080; --c2: #008080; --c3: #808000; --c4: #800000; --grid: #a0a0a0;
+  --r: 0; --r-sm: 0; --bw: 2px; --shadow: inset -2px -2px 0 #404040, inset 2px 2px 0 #fff, inset -3px -3px 0 #808080, inset 3px 3px 0 #dfdfdf; --blur: none;
+  --font-head: Tahoma, Verdana, "Segoe UI", sans-serif; --font-body: Tahoma, Verdana, "Segoe UI", sans-serif; --font-num: Tahoma, Verdana, sans-serif;
+  --num-w: 700; --head-w: 700; --side-bg: #c0c0c0; --in: in-zoom;
+}
+@scope ([data-theme=win95]) to ([data-theme]) {
+  :scope { font-size: 13px; }
+  .card { border: 0; padding-top: 34px; }
+  .card-h { position: absolute; left: 3px; right: 3px; top: 3px; margin: 0; padding: 3px 6px; background: linear-gradient(90deg, #000080, #1084d0); }
+  .card-t { color: #fff; font-size: 12px; letter-spacing: 0; text-transform: none; }
+  .card-h::after { content: "✕"; width: 16px; height: 14px; font-size: 10px; display: grid; place-items: center; background: #c0c0c0; color: #000; box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff; }
+  .hero { padding-top: 16px; }
+  .metric, .facts div, .hour { box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff; background: #fff; }
+  .btn, .seg-ctl button, .icon-btn { background: #c0c0c0; border: 0; border-radius: 0; box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080; }
+  .btn:active, .seg-ctl button.on { box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #fff; background: #dfdfdf; color: #000; transform: none; }
+  .side { border-right: 2px solid #808080; }
+  .nav.on { background: #000080; color: #fff; box-shadow: none; }
+  .top { background: #c0c0c0; }
+  .window { background: #c0c0c0; box-shadow: var(--shadow); padding: 3px; }
+  .window-bar { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; }
+  .window-bar i { background: #c0c0c0; color: #000; padding: 0 4px; box-shadow: inset -1px -1px 0 #404040, inset 1px 1px 0 #fff; }
+  .window-body { background: #fff; margin-top: 3px; box-shadow: inset 1px 1px 0 #808080; }
+  .search input { border-radius: 0; background: #fff; box-shadow: inset 1px 1px 0 #808080, inset 2px 2px 0 #000; border: 0; }
+}

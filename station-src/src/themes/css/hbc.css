@@ -1,0 +1,14 @@
+/* Chaîne homebrew : fond sombre, grosses bulles bleues */
+[data-theme=hbc] {
+  --bg: radial-gradient(circle at 30% 30%, #14306a, #02050f 70%);
+  --fg: #e4f2ff; --muted: #87a9d4; --panel: rgba(10,25,60,.75); --panel-solid: #0b1a3d; --panel-2: rgba(74,163,255,.1);
+  --line: rgba(159,208,255,.35); --accent: #4aa3ff; --accent-fg: #02050f; --c1: #9fd0ff; --c2: #4aa3ff; --c3: #e4f2ff; --c4: #ff8a8a; --grid: rgba(159,208,255,.12);
+  --r: 14px; --r-sm: 10px; --shadow: 0 6px 18px rgba(0,0,0,.4); --blur: blur(6px);
+  --font-head: Nunito, sans-serif; --font-body: Nunito, sans-serif; --font-num: Nunito, sans-serif;
+  --num-w: 800; --head-w: 800; --side-bg: rgba(2,5,15,.7); --in: in-float;
+}
+@scope ([data-theme=hbc]) to ([data-theme]) {
+  .nav { border: 1px solid transparent; }
+  .nav.on { border-color: var(--accent); background: rgba(74,163,255,.18); box-shadow: 0 0 12px rgba(74,163,255,.4); }
+  .side-foot::before { content: "IP 192.168.1.42 · v1.1.2 · "; }
+}

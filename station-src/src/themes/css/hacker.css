@@ -1,0 +1,19 @@
+/* Terminal hacker : fenêtres de terminal façon éditeur de code */
+[data-theme=hacker] {
+  --bg: #0d1117;
+  --fg: #c9d1d9; --muted: #8b949e; --panel: #161b22; --panel-solid: #161b22; --panel-2: #0d1117;
+  --line: #30363d; --accent: #3fb950; --accent-fg: #0d1117; --c1: #3fb950; --c2: #58a6ff; --c3: #d2a8ff; --c4: #ff7b72; --grid: #21262d;
+  --r: 8px; --r-sm: 6px; --shadow: 0 8px 24px rgba(1,4,9,.6); --blur: none;
+  --font-head: "JetBrains Mono", monospace; --font-body: "JetBrains Mono", monospace; --font-num: "JetBrains Mono", monospace;
+  --num-w: 700; --head-w: 700; --side-bg: #010409; --in: in-slide;
+}
+@scope ([data-theme=hacker]) to ([data-theme]) {
+  :scope { font-size: 13px; }
+  .card { padding-top: 38px; }
+  .card::before { content: ""; position: absolute; left: 12px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #ff5f56; box-shadow: 16px 0 #ffbd2e, 32px 0 #27c93f; }
+  .card-h { position: absolute; top: 8px; left: 64px; right: 12px; }
+  .card-t { text-transform: none; letter-spacing: 0; color: var(--muted); } .card-t::before { content: "~/meteo/"; color: var(--c2); }
+  .term { color: var(--accent); }
+  .hero { padding-top: 38px; }
+  .metric-v .num { color: var(--c2); }
+}

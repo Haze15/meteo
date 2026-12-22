@@ -1,0 +1,11 @@
+/* iOS Liquid Glass : verre dépoli, le ciel suit la météo et l'heure */
+[data-theme=ios] { --in: in-float; }
+[data-theme=ios][data-wx=cloudy], [data-theme=ios][data-wx=fog] { --bg: linear-gradient(170deg, #50657e, #7f93aa 55%, #b5c3d1); --panel-solid: #5e7189; }
+[data-theme=ios][data-wx=rain], [data-theme=ios][data-wx=drizzle] { --bg: linear-gradient(170deg, #2d3e57, #4f6582 55%, #7a8ea8); --panel-solid: #3c4f69; }
+[data-theme=ios][data-wx=storm], [data-theme=ios][data-wx=hail] { --bg: linear-gradient(170deg, #1d2333, #3a3f5c 55%, #5d5a7a); --panel-solid: #2e3349; }
+[data-theme=ios][data-wx=snow] { --bg: linear-gradient(170deg, #7d97b8, #a9c0d8 55%, #e2ecf5); --panel-solid: #7d93ad; }
+[data-theme=ios][data-sky=night] { --bg: linear-gradient(170deg, #050b1e, #13234a 55%, #2a3f73); --panel-solid: #16264a; }
+@scope ([data-theme=ios]) to ([data-theme]) {
+  .card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, rgba(255,255,255,.22), transparent 40%); }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(0,20,60,.25), inset 0 1px 0 rgba(255,255,255,.4); }
+}

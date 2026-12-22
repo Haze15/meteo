@@ -1,0 +1,16 @@
+/* Menu des chaînes : tuiles blanches arrondies, barre grise ondulée */
+[data-theme=chan] {
+  --bg: repeating-linear-gradient(0deg, rgba(0,0,0,.025) 0 2px, transparent 2px 4px), linear-gradient(#f2f3f4, #dfe2e5);
+  --fg: #4a4f55; --muted: #8a9097; --panel: #fff; --panel-solid: #fff; --panel-2: #f2f4f6;
+  --line: #cfd4d9; --accent: #35b6e8; --accent-fg: #fff; --c1: #35b6e8; --c2: #8ad3f0; --c3: #a0a7ae; --c4: #f08a35; --grid: #e7eaed;
+  --r: 22px; --r-sm: 14px; --bw: 3px; --shadow: 0 3px 0 #cfd4d9, 0 6px 14px rgba(0,0,0,.08); --blur: none;
+  --font-head: Nunito, sans-serif; --font-body: Nunito, sans-serif; --font-num: Nunito, sans-serif;
+  --num-w: 800; --head-w: 800; --side-bg: #e9ecef; --in: in-jelly;
+}
+@scope ([data-theme=chan]) to ([data-theme]) {
+  .card { border-color: #e1e5e9; }
+  .card:hover { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(53,182,232,.25), var(--shadow); }
+  .card-t { color: var(--accent); text-transform: none; letter-spacing: 0; font-size: 14px; }
+  .top { border-bottom: 0; background: linear-gradient(#e9ecef, #d6dade); border-radius: 0 0 50% 50% / 0 0 18px 18px; }
+  .btn, .icon-btn { border-radius: 99px; }
+}

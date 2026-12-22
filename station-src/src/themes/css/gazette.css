@@ -1,0 +1,18 @@
+/* La Gazette : papier journal, colonnes, gros titres */
+[data-theme=gazette] {
+  --bg: #ece3cf;
+  --fg: #161412; --muted: #5d564b; --panel: #f4ecda; --panel-solid: #f4ecda; --panel-2: rgba(22,20,18,.05);
+  --line: #161412; --accent: #161412; --accent-fg: #f4ecda; --c1: #161412; --c2: #6b6256; --c3: #9a8f7e; --c4: #8a1c1c; --grid: rgba(22,20,18,.15);
+  --r: 0; --r-sm: 0; --shadow: none; --blur: none;
+  --font-head: "Playfair Display", Georgia, serif; --font-body: Georgia, "Times New Roman", serif; --font-num: "Playfair Display", Georgia, serif;
+  --num-w: 900; --head-w: 900; --side-bg: #e3d8c0; --in: in-ink;
+}
+@scope ([data-theme=gazette]) to ([data-theme]) {
+  .card { border-width: 0; border-top: 3px double var(--line); border-bottom: 1px solid var(--line); }
+  .card-t { font-family: "Playfair Display", serif; color: #161412; font-size: 14px; letter-spacing: .14em; }
+  .brand { font-family: UnifrakturMaguntia, serif; font-size: 26px; font-weight: 400; }
+  .hero-desc { font-style: italic; }
+  .headline em { font-size: 22px; }
+  .wx { color: #161412; }
+  :scope .app-bg { background-image: radial-gradient(rgba(0,0,0,.06) 1px, transparent 1px); background-size: 4px 4px; background-color: #ece3cf; }
+}

@@ -1,0 +1,18 @@
+/* Manoir hanté : orange citrouille, vert bave, toiles */
+[data-theme=spooky] {
+  --bg: radial-gradient(circle at 80% 12%, #fff6c8 0 4%, rgba(255,246,200,.25) 5%, transparent 12%), linear-gradient(#1a0420, #3a1240);
+  --fg: #f6e7ff; --muted: #b48fc8; --panel: rgba(26,4,32,.8); --panel-solid: #22082a; --panel-2: rgba(255,117,24,.08);
+  --line: rgba(139,255,90,.45); --accent: #ff7518; --accent-fg: #1a0420; --c1: #ff7518; --c2: #8bff5a; --c3: #b48fc8; --c4: #ff3b3b; --grid: rgba(139,255,90,.12);
+  --r: 10px 30px 10px 24px; --r-sm: 8px; --bw: 2px; --shadow: 0 0 24px rgba(139,255,90,.12); --blur: none;
+  --font-head: Creepster, cursive; --font-body: Nunito, sans-serif; --font-num: Nunito, sans-serif;
+  --num-w: 400; --head-w: 400; --ls-head: .06em; --side-bg: rgba(16,2,20,.9); --in: in-zoom; --chars-anim: spooky-wobble;
+}
+@scope ([data-theme=spooky]) to ([data-theme]) {
+  .card { border-top: 6px solid var(--c2); border-top-left-radius: 0; border-top-right-radius: 0; }
+  .card::after { content: ""; position: absolute; left: 20%; top: -1px; width: 22px; height: 26px; background: var(--c2); border-radius: 0 0 50% 50%; opacity: .85; }
+  .card-t { color: var(--c2); font-family: Creepster, cursive; font-size: 18px; letter-spacing: .08em; }
+  .chars { font-family: Creepster, cursive; }
+  .chars span { color: var(--accent); text-shadow: 0 0 14px rgba(255,117,24,.6); }
+  .hero::before { content: ""; position: absolute; right: 0; top: 0; width: 90px; height: 90px; background: repeating-conic-gradient(from 180deg at 100% 0, transparent 0 12deg, rgba(255,255,255,.25) 12deg 13deg), repeating-radial-gradient(circle at 100% 0, transparent 0 14px, rgba(255,255,255,.2) 14px 15px); }
+}
+@keyframes spooky-wobble { 50% { transform: translateY(4px) rotate(-3deg); } }

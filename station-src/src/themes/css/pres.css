@@ -1,0 +1,17 @@
+/* Caméra de nuit : vision nocturne, grain, REC (version calme, sans frayeur) */
+[data-theme=pres] {
+  --bg: radial-gradient(ellipse at center, #1c2a1c, #050605 75%);
+  --fg: #d8e6d0; --muted: #8aa08a; --panel: rgba(8,12,8,.75); --panel-solid: #0b100b; --panel-2: rgba(216,230,208,.05);
+  --line: rgba(216,230,208,.3); --accent: #b8ffb0; --accent-fg: #050605; --c1: #b8ffb0; --c2: #8acb84; --c3: #d8e6d0; --c4: #ff3b30; --grid: rgba(216,230,208,.1);
+  --r: 0; --r-sm: 0; --shadow: none; --blur: none;
+  --font-head: "Share Tech Mono", monospace; --font-body: "Share Tech Mono", monospace; --font-num: "Share Tech Mono", monospace;
+  --num-w: 400; --head-w: 400; --ls-head: .1em; --case: uppercase; --side-bg: rgba(5,6,5,.85); --in: in-power;
+  --seg-on: #b8ffb0; --seg-off: rgba(184,255,176,.05);
+}
+@scope ([data-theme=pres]) to ([data-theme]) {
+  :scope { text-shadow: 0 0 3px rgba(184,255,176,.4); }
+  .card { border-width: 0; background-image: linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)), linear-gradient(var(--line), var(--line)); background-size: 18px 1px, 1px 18px, 18px 1px, 1px 18px; background-position: 0 0, 0 0, 100% 100%, 100% 100%; background-repeat: no-repeat; }
+  :scope { counter-reset: cam; } .card { counter-increment: cam; }
+  .card-t::before { content: "CAM 0" counter(cam) " · "; }
+  .seg-d .on { filter: drop-shadow(0 0 4px #b8ffb0); }
+}

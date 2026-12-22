@@ -1,0 +1,16 @@
+/* Plan d'architecte : quadrillage, cotes */
+[data-theme=blueprint] {
+  --bg: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px) 0 0 / 100px 100px, linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 20px 20px, #123f8c;
+  --fg: #fff; --muted: #b7cdf3; --panel: rgba(18,63,140,.55); --panel-solid: #154896; --panel-2: rgba(255,255,255,.06);
+  --line: rgba(255,255,255,.8); --accent: #ffe066; --accent-fg: #123f8c; --c1: #fff; --c2: #ffe066; --c3: #8fd3ff; --c4: #ff8a80; --grid: rgba(255,255,255,.18);
+  --r: 0; --r-sm: 0; --bw: 1px; --shadow: none; --blur: none;
+  --font-head: "Architects Daughter", cursive; --font-body: "Architects Daughter", cursive; --font-num: "Architects Daughter", cursive;
+  --num-w: 400; --head-w: 400; --case: uppercase; --side-bg: rgba(14,50,112,.9); --in: in-unfold;
+}
+@scope ([data-theme=blueprint]) to ([data-theme]) {
+  .card { border-style: solid; outline: 1px dashed rgba(255,255,255,.35); outline-offset: 5px; }
+  .card-t::before { content: "FIG. "; color: var(--accent); }
+  .big { position: relative; }
+  .big::after { content: ""; position: absolute; left: 0; right: 0; bottom: -14px; height: 10px; border: 1px solid var(--accent); border-top: 0; }
+  .hero::after { content: "ÉCH. 1:1 · STATION"; position: absolute; right: 0; bottom: 0; padding: 4px 10px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); font-size: 11px; }
+}

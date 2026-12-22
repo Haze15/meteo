@@ -1,0 +1,15 @@
+/* Art déco : noir et or, symétrie, éventails */
+[data-theme=deco] {
+  --bg: repeating-conic-gradient(from -90deg at 50% 118%, rgba(212,175,55,.18) 0 3deg, #0b0b0d 3deg 8deg);
+  --fg: #f4e7c1; --muted: #b8a26a; --panel: rgba(11,11,13,.88); --panel-solid: #0f0f12; --panel-2: rgba(212,175,55,.06);
+  --line: #d4af37; --accent: #d4af37; --accent-fg: #0b0b0d; --c1: #d4af37; --c2: #8fb8b0; --c3: #f4e7c1; --c4: #c0583a; --grid: rgba(212,175,55,.14);
+  --r: 0; --r-sm: 0; --bw: 1px; --shadow: 0 0 0 4px #0b0b0d, 0 0 0 5px rgba(212,175,55,.6); --blur: none;
+  --font-head: "Poiret One", serif; --font-body: "Josefin Sans", "Poiret One", sans-serif; --font-num: "Poiret One", serif;
+  --num-w: 400; --head-w: 400; --ls-head: .16em; --case: uppercase; --side-bg: #0b0b0d; --in: in-unfold;
+}
+@scope ([data-theme=deco]) to ([data-theme]) {
+  .card-t { color: var(--accent); } .card-t::before, .card-t::after { content: "◆"; font-size: 8px; }
+  .card::after { content: ""; position: absolute; left: 50%; top: -1px; width: 60px; height: 8px; transform: translateX(-50%); background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .big { color: var(--accent); }
+  .hero { text-align: center; } .hero-top { justify-content: center; flex-direction: column; align-items: center; } .sig { justify-content: center; }
+}

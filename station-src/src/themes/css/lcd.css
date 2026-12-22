@@ -1,0 +1,15 @@
+/* Station LCD : 7 segments, rétroéclairage */
+[data-theme=lcd] {
+  --bg: linear-gradient(160deg, #4a4f45, #2b2f28);
+  --fg: #1d2617; --muted: #4a5a3c; --panel: linear-gradient(160deg, #c3cfae, #9fae88); --panel-solid: #b4c29d; --panel-2: rgba(29,38,23,.08);
+  --line: #6e7c5a; --accent: #1d2617; --accent-fg: #c3cfae; --c1: #1d2617; --c2: #3d5a2a; --c3: #6e7c5a; --c4: #1d2617; --grid: rgba(29,38,23,.15);
+  --r: 8px; --r-sm: 4px; --bw: 6px; --shadow: 0 0 0 3px #1a1c18, inset 0 3px 12px rgba(0,0,0,.35); --blur: none;
+  --font-head: "Share Tech Mono", monospace; --font-body: "Share Tech Mono", monospace; --font-num: "Share Tech Mono", monospace;
+  --num-w: 400; --head-w: 400; --ls-head: .08em; --case: uppercase; --side-bg: #22251f; --in: in-power;
+  --seg-on: #1d2617; --seg-off: rgba(29,38,23,.08);
+}
+@scope ([data-theme=lcd]) to ([data-theme]) {
+  .card { border-color: #2b2f28; }
+  .side, .top { color: #c3cfae; --muted: #8e9a7c; --panel: rgba(195,207,174,.12); --panel-2: rgba(195,207,174,.06); --accent: #c3cfae; --accent-fg: #1d2617; }
+  .card-t::after { content: " ◂"; }
+}

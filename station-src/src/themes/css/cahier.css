@@ -1,0 +1,17 @@
+/* Cahier Seyès : lignes, marge rouge, stylo */
+[data-theme=cahier] {
+  --bg: linear-gradient(90deg, transparent 72px, #e57373 72px 74px, transparent 74px), repeating-linear-gradient(0deg, #fdfcf5 0 7px, #c8dcf0 7px 8px), #fdfcf5;
+  --fg: #1a3a8a; --muted: #5a6fa8; --panel: rgba(255,255,255,.75); --panel-solid: #fffef8; --panel-2: rgba(26,58,138,.05);
+  --line: #9fbbe0; --accent: #d32f2f; --accent-fg: #fff; --c1: #1a3a8a; --c2: #2e7d32; --c3: #f9a825; --c4: #d32f2f; --grid: #dde7f3;
+  --r: 2px; --r-sm: 2px; --shadow: 2px 3px 0 rgba(0,0,0,.08); --blur: none;
+  --font-head: Caveat, cursive; --font-body: Caveat, cursive; --font-num: Caveat, cursive;
+  --num-w: 700; --head-w: 700; --side-bg: #fff9c4; --in: in-slide;
+}
+@scope ([data-theme=cahier]) to ([data-theme]) {
+  :scope { font-size: 19px; }
+  .card-t { color: var(--accent); font-size: 20px; text-transform: none; letter-spacing: 0; text-decoration: underline wavy; }
+  .side { box-shadow: 4px 4px 10px rgba(0,0,0,.15); transform: rotate(-.3deg); }
+  .hero { background: #fff9c4; transform: rotate(-1deg); box-shadow: 4px 6px 12px rgba(0,0,0,.12); }
+  .big small { color: var(--accent); }
+  .metric-v { font-size: 28px; }
+}

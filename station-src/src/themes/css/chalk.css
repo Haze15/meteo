@@ -1,0 +1,17 @@
+/* Tableau noir : craie, cadre en bois */
+[data-theme=chalk] {
+  --bg: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,.06), transparent 60%), #23412f;
+  --fg: #f3f3ea; --muted: #b9c9b8; --panel: rgba(255,255,255,.035); --panel-solid: #2c4d39; --panel-2: rgba(255,255,255,.05);
+  --line: rgba(243,243,234,.55); --accent: #ffd166; --accent-fg: #23412f; --c1: #f3f3ea; --c2: #8ecae6; --c3: #ffd166; --c4: #ff8fa3; --grid: rgba(243,243,234,.15);
+  --r: 6px; --r-sm: 6px; --bw: 2px; --shadow: none; --blur: none;
+  --font-head: "Gochi Hand", cursive; --font-body: "Gochi Hand", cursive; --font-num: "Gochi Hand", cursive;
+  --num-w: 400; --head-w: 400; --side-bg: #5b3a1e; --in: in-ink;
+}
+@scope ([data-theme=chalk]) to ([data-theme]) {
+  :scope { font-size: 17px; }
+  .card { border-style: dashed; border-radius: 14px 6px 18px 8px; }
+  .card-t { font-size: 18px; color: var(--accent); text-transform: none; letter-spacing: 0; }
+  .side { color: #f3e2c6; border-right: 10px solid #3f2812; }
+  .big, .chars { text-shadow: 0 0 2px rgba(255,255,255,.6); }
+  .hero::after { content: "E = mc²"; position: absolute; right: 18px; bottom: 12px; color: var(--c4); font: 22px "Gochi Hand", cursive; transform: rotate(-6deg); opacity: .8; }
+}

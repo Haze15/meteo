@@ -1,0 +1,18 @@
+/* Vaporwave : pastels, marbre, damier, esthétique */
+[data-theme=vapor] {
+  --bg: linear-gradient(transparent 60%, rgba(0,0,0,.08) 60%), linear-gradient(#ff9ee6, #c58bff 50%, #7fd8ff);
+  --fg: #2b1a4a; --muted: #6a4f8f; --panel: rgba(255,255,255,.55); --panel-solid: #f3e4ff; --panel-2: rgba(255,255,255,.4);
+  --line: #fff; --accent: #ff4fbf; --accent-fg: #fff; --c1: #ff4fbf; --c2: #00b8d9; --c3: #7a4fff; --c4: #ff7a59; --grid: rgba(43,26,74,.14);
+  --r: 0; --r-sm: 0; --bw: 2px; --shadow: 6px 6px 0 #00e5ff; --blur: blur(2px);
+  --font-head: "Bodoni Moda", serif; --font-body: VT323, monospace; --font-num: "Bodoni Moda", serif;
+  --num-w: 700; --head-w: 700; --ls-head: .3em; --side-bg: rgba(255,255,255,.45); --in: in-glitch; --chars-anim: vapor-float;
+}
+@scope ([data-theme=vapor]) to ([data-theme]) {
+  :scope { font-size: 18px; }
+  .card { padding-top: 30px; }
+  .card::before { content: "◼ ◻ ✕"; position: absolute; top: 0; left: 0; right: 0; height: 22px; padding: 0 8px; text-align: right; font: 12px/22px VT323, monospace; letter-spacing: .2em; color: #fff; background: linear-gradient(90deg, #ff4fbf, #7a4fff); }
+  .card-h { margin-top: -6px; }
+  .card-t { color: var(--c3); font-family: VT323, monospace; letter-spacing: .3em; font-size: 15px; }
+  .chars span { color: #fff; text-shadow: 3px 3px 0 #ff4fbf, 6px 6px 0 #00e5ff; }
+}
+@keyframes vapor-float { 50% { transform: translateY(-6px); } }

@@ -1,0 +1,14 @@
+/* Matrix : pluie de code verte */
+[data-theme=matrix] {
+  --bg: #000a02;
+  --fg: #39ff6a; --muted: #1f9e44; --panel: rgba(0,12,3,.82); --panel-solid: #000f03; --panel-2: rgba(57,255,106,.05);
+  --line: rgba(57,255,106,.35); --accent: #39ff6a; --accent-fg: #000; --c1: #39ff6a; --c2: #b8ffcb; --c3: #1f9e44; --c4: #d6ffe0; --grid: rgba(57,255,106,.12);
+  --r: 0; --r-sm: 0; --shadow: 0 0 14px rgba(57,255,106,.12); --blur: none;
+  --font-head: "Share Tech Mono", monospace; --font-body: "Share Tech Mono", monospace; --font-num: "Share Tech Mono", monospace;
+  --num-w: 400; --head-w: 400; --ls-head: .08em; --side-bg: rgba(0,6,1,.9); --in: in-crt;
+}
+@scope ([data-theme=matrix]) to ([data-theme]) {
+  :scope { text-shadow: 0 0 4px rgba(57,255,106,.5); }
+  .card-t::before { content: "[ "; } .card-t::after { content: " ]"; }
+  .side-foot::before { content: "Suis le lapin blanc… "; display: block; }
+}

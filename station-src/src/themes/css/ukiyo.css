@@ -1,0 +1,17 @@
+/* Estampe japonaise : washi, bleu de Prusse, soleil rouge */
+[data-theme=ukiyo] {
+  --bg: radial-gradient(circle at 82% 22%, #c8402a 0 7%, transparent 7.3%), linear-gradient(#1c3a63, #5a7aa0 30%, #efe3c8 48%);
+  --fg: #1c2a3a; --muted: #5a6470; --panel: rgba(243,233,210,.92); --panel-solid: #f3e9d2; --panel-2: rgba(28,58,99,.06);
+  --line: #1c3a63; --accent: #c8402a; --accent-fg: #f3e9d2; --c1: #1c3a63; --c2: #4a7fb0; --c3: #c8402a; --c4: #c8402a; --grid: rgba(28,58,99,.15);
+  --r: 2px; --r-sm: 2px; --bw: 1px; --shadow: 0 2px 0 rgba(28,58,99,.25); --blur: none;
+  --font-head: "Shippori Mincho B1", serif; --font-body: "Shippori Mincho B1", Georgia, serif; --font-num: "Shippori Mincho B1", serif;
+  --num-w: 800; --head-w: 800; --side-bg: rgba(243,233,210,.9); --in: in-ink; --chars-anim: ink-in;
+}
+@scope ([data-theme=ukiyo]) to ([data-theme]) {
+  :scope .app-bg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: radial-gradient(ellipse 60px 30px at 50% 0, transparent 60%, rgba(28,58,99,.25) 62%) 0 0 / 120px 40px repeat-x, linear-gradient(transparent, rgba(28,58,99,.15)); }
+  .card { border-left: 6px solid var(--line); }
+  .card-t { color: var(--line); text-transform: none; letter-spacing: .1em; }
+  .hero::after { content: "天気"; position: absolute; right: 16px; bottom: 16px; writing-mode: vertical-rl; padding: 6px 4px; background: var(--accent); color: #f3e9d2; font: 800 18px "Shippori Mincho B1", serif; }
+  .chars span { color: var(--fg); }
+}
+@keyframes ink-in { 0% { opacity: .35; filter: blur(2px); } 20%, 100% { opacity: 1; filter: none; } }

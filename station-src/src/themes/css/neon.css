@@ -1,0 +1,16 @@
+/* Enseigne néon : tubes qui grésillent sur briques */
+[data-theme=neon] {
+  --bg: linear-gradient(rgba(10,4,4,.75), rgba(10,4,4,.85)), repeating-linear-gradient(0deg, #3a1a14 0 26px, #1a0a08 26px 29px), #3a1a14;
+  --fg: #ffe9fb; --muted: #c9a2c0; --panel: rgba(20,6,10,.72); --panel-solid: #1a080c; --panel-2: rgba(255,79,216,.07);
+  --line: #ff4fd8; --accent: #3df2ff; --accent-fg: #1a080c; --c1: #ff4fd8; --c2: #3df2ff; --c3: #ffe66d; --c4: #ff4f4f; --grid: rgba(255,79,216,.15);
+  --r: 18px; --r-sm: 10px; --bw: 2px; --shadow: 0 0 12px rgba(255,79,216,.6), inset 0 0 12px rgba(255,79,216,.3); --blur: none;
+  --font-head: "Tilt Neon", sans-serif; --font-body: "Tilt Neon", sans-serif; --font-num: "Tilt Neon", sans-serif;
+  --num-w: 400; --head-w: 400; --side-bg: rgba(10,4,4,.85); --in: in-power; --chars-anim: neon-buzz;
+}
+@scope ([data-theme=neon]) to ([data-theme]) {
+  .chars span, .big { color: #ffe9fb; text-shadow: 0 0 6px #ff4fd8, 0 0 18px #ff4fd8, 0 0 40px #ff4fd8; }
+  .card-t { color: var(--accent); text-shadow: 0 0 8px var(--accent); }
+  .hero-place { text-shadow: 0 0 10px var(--accent); color: #e6fdff; }
+  .wx { color: var(--accent); filter: drop-shadow(0 0 6px var(--accent)); }
+}
+@keyframes neon-buzz { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .3; } 95% { opacity: 1; } 96% { opacity: .5; } }

@@ -1,0 +1,16 @@
+/* Centre de commandement : alvéoles orange, alertes */
+[data-theme=mecha] {
+  --bg: radial-gradient(circle at 50% 50%, rgba(255,140,0,.08), transparent 60%), repeating-linear-gradient(60deg, rgba(255,140,0,.05) 0 1px, transparent 1px 30px), repeating-linear-gradient(-60deg, rgba(255,140,0,.05) 0 1px, transparent 1px 30px), #050506;
+  --fg: #ffb24a; --muted: #b06a1c; --panel: rgba(20,10,0,.85); --panel-solid: #140a00; --panel-2: rgba(255,140,0,.08);
+  --line: #ff8c00; --accent: #ff8c00; --accent-fg: #050506; --c1: #ff8c00; --c2: #36e3a0; --c3: #ffd400; --c4: #ff2a2a; --grid: rgba(255,140,0,.14);
+  --r: 0; --r-sm: 0; --bw: 2px; --shadow: 0 0 0 1px rgba(255,140,0,.3); --blur: none;
+  --font-head: "Noto Serif JP", Georgia, serif; --font-body: "Share Tech Mono", monospace; --font-num: "Share Tech Mono", monospace;
+  --num-w: 400; --head-w: 900; --ls-head: .04em; --case: uppercase; --side-bg: rgba(5,5,6,.92); --in: in-power;
+  --seg-on: #ff8c00; --seg-off: rgba(255,140,0,.08);
+}
+@scope ([data-theme=mecha]) to ([data-theme]) {
+  .card { clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+  .card-t { color: #ffd400; } .card-t::before { content: "■ "; color: var(--c4); }
+  .hero::after { content: "警告"; position: absolute; right: 16px; bottom: 16px; padding: 2px 10px; background: var(--c4); color: #000; font: 900 18px "Noto Serif JP", serif; animation: blink 1.2s steps(1) infinite; }
+  .seg-d .on { filter: drop-shadow(0 0 6px #ff8c00); }
+}

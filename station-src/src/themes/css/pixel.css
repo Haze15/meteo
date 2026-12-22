@@ -1,0 +1,23 @@
+/* Pixel RPG : fenêtres de jeu, bords pixel, barres de PV */
+[data-theme=pixel] {
+  --bg: linear-gradient(#3b4cc0, #18206b);
+  --fg: #fff; --muted: #c8ccff; --panel: #1d2a8a; --panel-solid: #1d2a8a; --panel-2: rgba(0,0,0,.25);
+  --line: #fff; --accent: #ffcd75; --accent-fg: #1d1d3a; --c1: #ffcd75; --c2: #73eff7; --c3: #a7f070; --c4: #ef7d57; --grid: rgba(255,255,255,.18);
+  --r: 0; --r-sm: 0; --bw: 4px; --shadow: 0 0 0 4px #000, 6px 6px 0 4px rgba(0,0,0,.4); --blur: none;
+  --font-head: "Press Start 2P", monospace; --font-body: "Press Start 2P", monospace; --font-num: "Press Start 2P", monospace;
+  --num-w: 400; --head-w: 400; --side-bg: #141c66; --in: in-pixel;
+}
+@scope ([data-theme=pixel]) to ([data-theme]) {
+  :scope { font-size: 11px; line-height: 1.6; image-rendering: pixelated; }
+  .card { border-style: solid; }
+  .metric-v { font-size: 16px; }
+  .metric::after { content: ""; display: block; height: 6px; margin-top: 6px; background: linear-gradient(90deg, var(--c3) 70%, #000 70%); border: 2px solid #000; }
+  .nav.on::before { content: "▶"; color: var(--accent); }
+  .nav.on { box-shadow: none; }
+  .window { border: 4px solid #fff; box-shadow: 0 0 0 4px #000; background: #1d2a8a; }
+  .window-bar { background: #000; color: var(--accent); font-size: 10px; }
+  .window-body b { font-size: 46px; }
+  .hero-desc, .hero-place { font-size: 14px; line-height: 1.5; }
+  .top-t, .brand { font-size: 12px; }
+  .mini-t { font-size: 22px; }
+}

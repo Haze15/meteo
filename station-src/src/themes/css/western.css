@@ -1,0 +1,16 @@
+/* Far West : affiche WANTED, bois */
+[data-theme=western] {
+  --bg: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 120px), repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 7px), linear-gradient(#7a5230, #5a3a1c);
+  --fg: #3b2410; --muted: #6e4f2c; --panel: linear-gradient(#f1dcac, #e1c48a); --panel-solid: #ecd39e; --panel-2: rgba(59,36,16,.08);
+  --line: #3b2410; --accent: #a0301c; --accent-fg: #f1dcac; --c1: #a0301c; --c2: #3b6e8a; --c3: #c88a2a; --c4: #a0301c; --grid: rgba(59,36,16,.18);
+  --r: 2px; --r-sm: 2px; --bw: 2px; --shadow: 3px 5px 0 rgba(0,0,0,.35); --blur: none;
+  --font-head: Rye, serif; --font-body: "Special Elite", Georgia, serif; --font-num: Rye, serif;
+  --num-w: 400; --head-w: 400; --case: uppercase; --side-bg: #3a2410; --in: in-swing;
+}
+@scope ([data-theme=western]) to ([data-theme]) {
+  .side, .top { color: #ffe2a8; --muted: #d1b07a; --panel: rgba(255,226,168,.15); --panel-2: rgba(255,226,168,.08); --accent: #e0a040; --accent-fg: #3a2410; }
+  .card::before { content: ""; position: absolute; top: 6px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #555; box-shadow: inset -2px -2px 0 #222; }
+  .card { transform: rotate(-.6deg); } .card:nth-child(3n) { transform: rotate(.7deg); }
+  .wanted { align-items: center; width: 100%; text-align: center; }
+  .wanted small { font: 44px Rye, serif; letter-spacing: .1em; }
+}

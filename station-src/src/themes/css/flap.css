@@ -1,0 +1,15 @@
+/* Aéroport (split-flap) : panneau des départs */
+[data-theme=flap] {
+  --bg: linear-gradient(#1c1c1c, #0d0d0d);
+  --fg: #f2f2f2; --muted: #9a9a9a; --panel: #141414; --panel-solid: #141414; --panel-2: #1f1f1f;
+  --line: #2c2c2c; --accent: #ffd400; --accent-fg: #111; --c1: #ffd400; --c2: #4fc3f7; --c3: #f2f2f2; --c4: #ff6b4a; --grid: #262626;
+  --r: 4px; --r-sm: 3px; --shadow: 0 6px 16px rgba(0,0,0,.6); --blur: none;
+  --font-head: Oswald, sans-serif; --font-body: Oswald, sans-serif; --font-num: Oswald, sans-serif;
+  --num-w: 600; --head-w: 600; --ls-head: .08em; --case: uppercase; --side-bg: #0d0d0d; --in: in-flip;
+}
+@scope ([data-theme=flap]) to ([data-theme]) {
+  .card-t { color: var(--accent); }
+  .metric-v .num, .hour b, .days-r b { background: #1d1d1d; padding: 0 4px; border-radius: 3px; box-shadow: inset 0 -1px 0 #000; color: var(--accent); }
+  .days li:nth-child(odd) { background: #181818; }
+  .hero-desc { color: var(--accent); }
+}

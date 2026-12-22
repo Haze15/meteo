@@ -1,0 +1,16 @@
+/* Manga dramatique : cases, trames, lignes de vitesse */
+[data-theme=manga] {
+  --bg: repeating-conic-gradient(from 0deg at 30% 50%, #2b0a3d 0 2deg, #8a2be2 2deg 6deg);
+  --fg: #111; --muted: #444; --panel: #fff; --panel-solid: #fff; --panel-2: radial-gradient(circle, rgba(0,0,0,.14) 1px, transparent 1.5px) 0 0 / 6px 6px, #fff;
+  --line: #111; --accent: #111; --accent-fg: #fff36b; --c1: #111; --c2: #8a2be2; --c3: #e0115f; --c4: #e0115f; --grid: rgba(0,0,0,.12);
+  --r: 0; --r-sm: 0; --bw: 4px; --shadow: 8px 8px 0 #111; --blur: none;
+  --font-head: "Dela Gothic One", Impact, sans-serif; --font-body: system-ui, sans-serif; --font-num: "Dela Gothic One", Impact, sans-serif;
+  --num-w: 400; --head-w: 400; --side-bg: #fff; --in: in-pop;
+}
+@scope ([data-theme=manga]) to ([data-theme]) {
+  .card { transform: skewX(-1.5deg); }
+  .card-t { color: #111; font-family: "Dela Gothic One", sans-serif; font-size: 14px; }
+  .bubble { background: #fff36b; border-width: 4px; }
+  .hero::after { content: "ドン！"; position: absolute; right: 14px; top: 42%; font: 44px "Dela Gothic One", sans-serif; color: #e0115f; -webkit-text-stroke: 2px #111; transform: rotate(-10deg); }
+  .nav.on { background: #111; color: #fff36b; box-shadow: none; }
+}

@@ -1,0 +1,16 @@
+/* Synthwave 84 : soleil rayé, grille néon, chrome */
+[data-theme=synth] {
+  --bg: linear-gradient(#12002a, #3a0a5e 55%, #ff2bd6 100%);
+  --fg: #fff; --muted: #d7a8ff; --panel: rgba(28,0,60,.6); --panel-solid: #24004a; --panel-2: rgba(255,43,214,.1);
+  --line: rgba(255,43,214,.7); --accent: #ffe259; --accent-fg: #24004a; --c1: #ffe259; --c2: #00e5ff; --c3: #ff2bd6; --c4: #ff8a3c; --grid: rgba(255,43,214,.2);
+  --r: 6px; --r-sm: 4px; --shadow: 0 0 22px rgba(255,43,214,.35); --blur: blur(6px);
+  --font-head: Monoton, sans-serif; --font-body: Rajdhani, sans-serif; --font-num: Monoton, sans-serif;
+  --num-w: 400; --head-w: 400; --ls-head: .06em; --case: uppercase; --side-bg: rgba(18,0,42,.75); --in: in-zoom; --chars-anim: synth-shine;
+}
+@scope ([data-theme=synth]) to ([data-theme]) {
+  .chars span, .big { background: linear-gradient(#fff 10%, #ffe259 45%, #ff2bd6 55%, #6a00ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(255,43,214,.7)); }
+  .card-t { color: var(--c2); font-family: Rajdhani, sans-serif; letter-spacing: .2em; }
+  .wx { color: var(--c2); filter: drop-shadow(0 0 6px var(--c2)); }
+  .brand { font-size: 15px; }
+}
+@keyframes synth-shine { 50% { filter: drop-shadow(0 0 22px #ff2bd6) brightness(1.2); } }

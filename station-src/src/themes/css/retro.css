@@ -1,0 +1,17 @@
+/* Terminal rétro : phosphore vert, balayage CRT */
+[data-theme=retro] {
+  --bg: radial-gradient(ellipse at center, #063a14, #021a09 70%, #000);
+  --fg: #4dff7a; --muted: #2fae4f; --panel: rgba(0,20,6,.7); --panel-solid: #021a09; --panel-2: rgba(77,255,122,.06);
+  --line: #2a9c48; --accent: #4dff7a; --accent-fg: #021a09; --c1: #4dff7a; --c2: #b6ffc8; --c3: #2a9c48; --c4: #d8ff5a; --grid: rgba(77,255,122,.15);
+  --r: 0; --r-sm: 0; --shadow: 0 0 16px rgba(77,255,122,.15) inset; --blur: none;
+  --font-head: VT323, monospace; --font-body: VT323, monospace; --font-num: VT323, monospace;
+  --num-w: 400; --head-w: 400; --ls-head: .06em; --case: uppercase; --side-bg: rgba(0,10,3,.9); --in: in-crt;
+}
+@scope ([data-theme=retro]) to ([data-theme]) {
+  :scope { text-shadow: 0 0 6px rgba(77,255,122,.6); font-size: 18px; }
+  :scope::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40; background: repeating-linear-gradient(transparent 0 2px, rgba(0,0,0,.25) 2px 4px); }
+  .card { border-style: dashed; }
+  .card-t::before { content: "> "; }
+  .metric-v { font-size: 30px; }
+}
+.mini[data-theme=retro]::after, .lab-big[data-theme=retro]::after { position: absolute; }

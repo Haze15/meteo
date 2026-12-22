@@ -1,0 +1,15 @@
+/* Noël : sucre d'orge, neige sur les cadres, guirlande */
+[data-theme=xmas] {
+  --bg: radial-gradient(circle at 20% 10%, rgba(255,255,255,.12), transparent 40%), linear-gradient(#7a0d18, #3d0a12 45%, #0f5a34);
+  --fg: #fff; --muted: #f5c9cf; --panel: rgba(70,8,16,.7); --panel-solid: #5a0c16; --panel-2: rgba(255,255,255,.08);
+  --line: rgba(255,255,255,.5); --accent: #ffd166; --accent-fg: #5a0c16; --c1: #ffd166; --c2: #9be7c4; --c3: #fff; --c4: #ff5a6e; --grid: rgba(255,255,255,.15);
+  --r: 16px; --r-sm: 10px; --bw: 3px; --shadow: 0 8px 20px rgba(0,0,0,.35); --blur: blur(4px);
+  --font-head: "Mountains of Christmas", serif; --font-body: Nunito, sans-serif; --font-num: "Mountains of Christmas", serif;
+  --num-w: 700; --head-w: 700; --side-bg: rgba(15,90,52,.85); --in: in-drop;
+}
+@scope ([data-theme=xmas]) to ([data-theme]) {
+  .card { border-image: repeating-linear-gradient(45deg, #fff 0 8px, #d62839 8px 16px) 3; border-radius: 0; }
+  .card::before { content: ""; position: absolute; left: -3px; right: -3px; top: -10px; height: 14px; background: radial-gradient(circle at 10px 14px, #fff 10px, transparent 11px) 0 0 / 26px 14px repeat-x; filter: drop-shadow(0 2px 1px rgba(0,0,0,.15)); }
+  .card-t { color: var(--accent); font-family: "Mountains of Christmas", serif; font-size: 18px; text-transform: none; letter-spacing: 0; }
+  .top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 12px; background: radial-gradient(circle, #ffd166 3px, transparent 4px) 0 0 / 34px 12px repeat-x, radial-gradient(circle, #ff5a6e 3px, transparent 4px) 17px 0 / 34px 12px repeat-x; animation: blink 1.4s steps(1) infinite; }
+}

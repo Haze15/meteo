@@ -1,0 +1,14 @@
+/* Steampunk : laiton, rivets, cadrans */
+[data-theme=steam] {
+  --bg: radial-gradient(circle at 30% 20%, #6b4520, #2a1707 65%, #120902);
+  --fg: #f0cf80; --muted: #c09a5a; --panel: linear-gradient(160deg, #4a2e12, #2f1c0a); --panel-solid: #3a230d; --panel-2: rgba(240,207,128,.08);
+  --line: #b8863a; --accent: #e2a84a; --accent-fg: #2a1707; --c1: #f0cf80; --c2: #6fb3b8; --c3: #c8893a; --c4: #d94a2a; --grid: rgba(240,207,128,.15);
+  --r: 10px; --r-sm: 6px; --bw: 2px; --shadow: 0 8px 20px rgba(0,0,0,.6), inset 0 0 0 4px rgba(0,0,0,.25), inset 0 2px 0 rgba(255,220,150,.3); --blur: none;
+  --font-head: "Special Elite", serif; --font-body: "Special Elite", Georgia, serif; --font-num: "Special Elite", serif;
+  --num-w: 400; --head-w: 400; --side-bg: linear-gradient(#3a230d, #1f1206); --in: in-drop;
+}
+@scope ([data-theme=steam]) to ([data-theme]) {
+  .card { background-image: radial-gradient(circle, #d9a85a 2px, transparent 3px), radial-gradient(circle, #d9a85a 2px, transparent 3px), var(--panel); background-position: 8px 8px, calc(100% - 8px) 8px, 0 0; background-size: 12px 12px, 12px 12px, auto; background-repeat: no-repeat; }
+  .dial-arc { stroke: #b8863a; stroke-width: 8; } .dial-needle { fill: #d94a2a; }
+  .gauge-fg { stroke: #e2a84a; }
+}

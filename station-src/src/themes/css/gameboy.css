@@ -1,0 +1,18 @@
+/* Game Boy : 4 tons de vert, pixels */
+[data-theme=gameboy] {
+  --bg: #8bac0f;
+  --fg: #0f380f; --muted: #306230; --panel: #9bbc0f; --panel-solid: #9bbc0f; --panel-2: #8bac0f;
+  --line: #0f380f; --accent: #0f380f; --accent-fg: #9bbc0f; --c1: #0f380f; --c2: #306230; --c3: #306230; --c4: #0f380f; --grid: rgba(15,56,15,.2);
+  --r: 0; --r-sm: 0; --bw: 3px; --shadow: 4px 4px 0 #306230; --blur: none;
+  --font-head: Silkscreen, monospace; --font-body: Silkscreen, monospace; --font-num: Silkscreen, monospace;
+  --num-w: 400; --head-w: 400; --case: uppercase; --side-bg: #9bbc0f; --in: in-pixel;
+}
+@scope ([data-theme=gameboy]) to ([data-theme]) {
+  :scope { font-size: 13px; }
+  :scope .app-bg { background: repeating-linear-gradient(0deg, rgba(15,56,15,.06) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(15,56,15,.06) 0 1px, transparent 1px 3px), #8bac0f; }
+  .big { letter-spacing: 0; }
+  .nav.on::before { content: "▶"; }
+  .nav.on { box-shadow: none; }
+  .metric-v { font-size: 20px; }
+  .mini-t { font-size: 28px; }
+}

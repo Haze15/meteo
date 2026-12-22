@@ -1,0 +1,17 @@
+/* Bande dessinée : contours épais, trames, bulles */
+[data-theme=bd] {
+  --bg: radial-gradient(circle, rgba(230,57,70,.35) 2px, transparent 2.5px) 0 0 / 14px 14px, #ffd60a;
+  --fg: #111; --muted: #3d3d3d; --panel: #fff; --panel-solid: #fff; --panel-2: #fff6c4;
+  --line: #111; --accent: #e63946; --accent-fg: #fff; --c1: #e63946; --c2: #1d6fd8; --c3: #111; --c4: #e63946; --grid: rgba(0,0,0,.15);
+  --r: 6px; --r-sm: 4px; --bw: 3px; --shadow: 6px 6px 0 #111; --blur: none;
+  --font-head: Bangers, Impact, sans-serif; --font-body: "Comic Neue", "Comic Sans MS", sans-serif; --font-num: Bangers, Impact, sans-serif;
+  --num-w: 400; --head-w: 400; --ls-head: .05em; --case: uppercase; --side-bg: #fff; --in: in-pop;
+}
+@scope ([data-theme=bd]) to ([data-theme]) {
+  :scope { font-weight: 700; }
+  .card { transform: rotate(-.4deg); } .card:nth-child(even) { transform: rotate(.5deg); }
+  .card-t { font-family: Bangers, sans-serif; font-size: 18px; color: var(--accent); letter-spacing: .06em; }
+  .hero-desc::after { content: " !"; }
+  .hero::after { content: "PLIC !"; position: absolute; right: 16px; bottom: 14px; font: 28px Bangers, sans-serif; color: #fff; background: var(--c2); padding: 4px 12px; transform: rotate(-8deg); border: 3px solid #111; }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 #111; }
+}
