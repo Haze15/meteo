@@ -168,6 +168,29 @@ Une petite appli SwiftUI qui affiche le site dans une WebView : l'écran en plei
    - `admin/ui.js` : sa carte dans Style et son bouton dans Surprises.
 3. Lance `npm run dev`, teste avec `?hud=id` puis avec la cinématique, puis `npm run build` et publie.
 
+## La station complète (`station-src/` → `station/`)
+
+Une appli React + TypeScript à part, publiée sur https://haze15.github.io/meteo/station/. Elle ne touche ni à l'écran ni à l'admin.
+
+```sh
+cd station-src
+npm install
+npm run dev      # serveur de développement
+npm run build    # vérifie les types puis écrit le site dans ../station/
+```
+
+- `src/services/openmeteo.ts` : le moteur météo (Open-Meteo : actuel, 7 jours, 7 jours passés, 92 jours de climat, air, géocodage). Une valeur absente reste `null` et s'affiche « — ».
+- `src/store.tsx` : réglages (gardés dans le navigateur), mise à jour toutes les N minutes, cache hors ligne. Au premier lancement, le lieu vient de `config.json` (branche `config`).
+- `src/pages/` : les 10 pages. Navigation par l'ancre de l'URL (`#/radar`…).
+- `src/themes/registry.ts` : la liste des 36 thèmes (nom, catégorie, police, composant signature, ambiance).
+- `src/themes/css/<id>.css` : l'identité de chaque thème. Les variables (`--bg`, `--panel`, `--accent`, `--c1`…`--c4`, polices…) sont posées sur `[data-theme=id]` ; le reste est dans `@scope ([data-theme=id]) to ([data-theme])` pour que les aperçus du labo, qui sont des thèmes imbriqués, ne se mélangent pas.
+- `src/themes/signatures.tsx` : la façon d'afficher la température (volets d'aéroport, 7 segments, terminal, cadran, hublot…).
+- `src/themes/fx.tsx` : les ambiances animées en fond. Tout s'arrête avec « Moins d'animations » ou le réglage du système.
+
+Ajouter un thème : une ligne dans `registry.ts`, un fichier `css/<id>.css`, une ligne dans `themes.css`.
+
+Le thème « Caméra de nuit » (`pres`) de la station est une version calme : pas de frayeur.
+
 ## Publier
 
 ```sh
