@@ -36,7 +36,11 @@ export const useStation = () => useContext(C);
 
 export function StationProvider({children}: {children: ReactNode}) {
   const stored = load<Settings>(KEY);
-  const [settings, setSettings] = useState<Settings>(() => ({...DEF, ...stored, units: {...DEF.units, ...stored?.units}}));
+  const [settings, setSettings] = useState<Settings>(() => {
+    const s = {...DEF, ...stored, units: {...DEF.units, ...stored?.units}};
+    if (!s.place.name?.trim()) s.place = {...s.place, name: DEFAULT_PLACE.name};   // ancien réglage au nom vide
+    return s;
+  });
   const [weather, setWeather] = useState<Weather | null>(() => {
     const w = load<Weather>(CACHE);
     return w && w.place.lat === settings.place.lat && w.place.lon === settings.place.lon ? w : null;
