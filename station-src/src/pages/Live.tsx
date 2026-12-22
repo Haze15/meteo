@@ -1,6 +1,7 @@
 import {Activity, ArrowDownRight, ArrowRight, ArrowUpRight, RefreshCw} from 'lucide-react';
 import {useEffect, useState} from 'react';
 import {TimeChart} from '../components/Chart';
+import {Roll} from '../components/motion';
 import {Card, Metric, WxIcon} from '../components/ui';
 import {codeText} from '../lib/codes';
 import {hourRows} from '../lib/rows';
@@ -33,7 +34,7 @@ export function Live() {
   return (
     <div className="grid-live">
       <Card className="live-clock span-2">
-        <div className="clock num" aria-live="off">{now.toLocaleTimeString('fr-FR')}</div>
+        <div className="clock num" aria-live="off"><Roll text={now.toLocaleTimeString('fr-FR')} /></div>
         <div className="live-now">
           <WxIcon code={c.code} day={c.isDay} size={48} />
           <div><b className="num big2">{U.temp(c.temperature, u)}{U.tempUnit(u)}</b><p>{codeText(c.code)} à {w.place.name}</p></div>

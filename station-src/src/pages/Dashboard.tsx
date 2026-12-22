@@ -1,3 +1,4 @@
+import type {CSSProperties} from 'react';
 import {Cloud, Compass as CompassI, Droplets, Eye, Gauge as GaugeI, Sun, Sunrise, Thermometer, Umbrella, Wind} from 'lucide-react';
 import {TimeChart} from '../components/Chart';
 import {Hero} from '../components/Hero';
@@ -12,6 +13,9 @@ export function Dashboard() {
   const {weather: w, settings, air} = useStation();
   if (!w) return null;
   const c = w.current, u = settings.units, d0 = w.daily[0];
+  // barre min → max de chaque jour, sur l'échelle de toute la semaine
+  const lo = Math.min(...w.daily.map(d => d.tMin ?? Infinity)), hi = Math.max(...w.daily.map(d => d.tMax ?? -Infinity));
+  const pos = (t: number) => hi > lo ? (t - lo) / (hi - lo) * 100 : 50;
   const day = d0?.sunrise && d0?.sunset ? minutesBetween(d0.sunrise, d0.sunset) : null;
   return (
     <div className="grid-dash">
@@ -31,8 +35,8 @@ export function Dashboard() {
       </Card>
       <Card title="Prochaines 24 heures" className="span-2">
         <div className="hours-strip" role="list">
-          {w.next24.map(h => (
-            <div className="hour" role="listitem" key={h.time}>
+          {w.next24.map((h, i) => (
+            <div className="hour" role="listitem" key={h.time} style={{'--i': i} as CSSProperties}>
               <span>{hh(h.time)}</span>
               <WxIcon code={h.code} day={h.isDay} size={22} />
               <b className="num">{U.temp(h.temperature, u)}°</b>
@@ -47,12 +51,14 @@ export function Dashboard() {
       </Card>
       <Card title="7 jours" className="span-1">
         <ul className="days">
-          {w.daily.map(d => (
-            <li key={d.date}>
+          {w.daily.map((d, i) => (
+            <li key={d.date} style={{'--i': i} as CSSProperties}>
               <span className="days-d">{dayShort(d.date)}</span>
               <WxIcon code={d.code} size={20} />
               <span className="days-p num">{d.precipProbMax == null ? '' : d.precipProbMax + ' %'}</span>
-              <span className="days-r num"><i>{U.temp(d.tMin, u)}°</i><b>{U.temp(d.tMax, u)}°</b></span>
+              <i className="num days-min">{U.temp(d.tMin, u)}°</i>
+              <span className="range" aria-hidden>{d.tMin != null && d.tMax != null && <span className="range-bar" style={{left: `${pos(d.tMin)}%`, width: `${Math.max(4, pos(d.tMax) - pos(d.tMin))}%`}} />}</span>
+              <b className="num days-max">{U.temp(d.tMax, u)}°</b>
             </li>
           ))}
         </ul>

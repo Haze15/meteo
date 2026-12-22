@@ -1,6 +1,7 @@
 import {CalendarDays} from 'lucide-react';
 import {useState} from 'react';
 import {TimeChart} from '../components/Chart';
+import {useGlider} from '../components/motion';
 import {Card, WxIcon} from '../components/ui';
 import {codeText} from '../lib/codes';
 import {hourRows} from '../lib/rows';
@@ -12,12 +13,14 @@ import {useStation} from '../store';
 export function Forecast() {
   const {weather: w, settings} = useStation();
   const [sel, setSel] = useState(0);
+  const [daysRef, glide] = useGlider<HTMLDivElement>(sel);
   if (!w) return null;
   const u = settings.units, d = w.daily[sel] || w.daily[0];
   const hours = w.hourly.filter(h => h.time.startsWith(d.date));
   return (
     <div className="grid-fc">
-      <div className="fc-days" role="tablist" aria-label="Jours de prévision">
+      <div className="fc-days" role="tablist" aria-label="Jours de prévision" ref={daysRef}>
+        <i className="glider" style={glide} aria-hidden />
         {w.daily.map((x, i) => (
           <button key={x.date} role="tab" aria-selected={i === sel} className={'fc-day' + (i === sel ? ' on' : '')} onClick={() => setSel(i)}>
             <span>{i === 0 ? "Aujourd'hui" : dayLong(x.date)}</span>
@@ -28,7 +31,7 @@ export function Forecast() {
           </button>
         ))}
       </div>
-      <Card title={`${dayLong(d.date)} ${dayMonth(d.date)} — ${codeText(d.code)}`} icon={CalendarDays} className="span-2">
+      <Card key={d.date} title={`${dayLong(d.date)} ${dayMonth(d.date)} — ${codeText(d.code)}`} icon={CalendarDays} className="span-2">
         <dl className="facts">
           <div><dt>Max / min</dt><dd className="num">{U.temp(d.tMax, u)}° / {U.temp(d.tMin, u)}°</dd></div>
           <div><dt>Pluie</dt><dd className="num">{U.rain(d.precipSum, u)} {U.rainUnit(u)} · {d.precipProbMax ?? '—'} %</dd></div>

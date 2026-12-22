@@ -1,3 +1,4 @@
+import {Segmented} from '../components/motion';
 import {MapPin, Palette, RotateCcw, Ruler, Timer} from 'lucide-react';
 import {PlaceSearch} from '../components/PlaceSearch';
 import {Card} from '../components/ui';
@@ -12,9 +13,7 @@ function Choice<K extends keyof Units>({k, label, opts}: {k: K; label: string; o
   return (
     <div className="row">
       <span className="row-l">{label}</span>
-      <div className="seg-ctl" role="radiogroup" aria-label={label}>
-        {opts.map(([v, n]) => <button key={String(v)} role="radio" aria-checked={settings.units[k] === v} className={settings.units[k] === v ? 'on' : ''} onClick={() => set({units: {...settings.units, [k]: v}})}>{n}</button>)}
-      </div>
+      <Segmented label={label} value={settings.units[k]} onChange={v => set({units: {...settings.units, [k]: v}})} options={opts} />
     </div>
   );
 }

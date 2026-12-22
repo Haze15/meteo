@@ -1,3 +1,4 @@
+import {Segmented} from '../components/motion';
 import L from 'leaflet';
 import {useEffect, useRef, useState} from 'react';
 import {MapView} from '../components/MapView';
@@ -58,9 +59,7 @@ export function Maps() {
   const unit = layer === 'temp' ? U.tempUnit(u) : layer === 'wind' ? U.windUnit(u) : layer === 'rain' ? U.rainUnit(u) + ' (dernière heure)' : layer === 'cloud' ? '%' : U.pressUnit(u);
   return (
     <Card title="Cartes météo" className="span-all page-map" right={
-      <div className="seg-ctl" role="radiogroup" aria-label="Couche">
-        {LAYERS.map(([k, n]) => <button key={k} role="radio" aria-checked={layer === k} className={layer === k ? 'on' : ''} onClick={() => setLayer(k)}>{n}</button>)}
-      </div>}>
+      <Segmented label="Couche" value={layer} onChange={setLayer} options={LAYERS} />}>
       {err ? <ErrorBox text={err} /> : !pts.length && <Loading text="Chargement de la carte…" />}
       <MapView zoom={7} onMap={m => { map.current = m; group.current = undefined; }} />
       <p className="legend">Valeurs actuelles du modèle Open-Meteo sur une grille d'environ 50 km · unité : {unit}</p>

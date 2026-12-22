@@ -1,3 +1,4 @@
+import {Segmented} from '../components/motion';
 import {History as HistoryI} from 'lucide-react';
 import {useState} from 'react';
 import {TimeChart, type Series} from '../components/Chart';
@@ -41,9 +42,7 @@ export function History() {
         </div>
       </Card>
       <Card title={O[k][0]} className="span-2" right={
-        <div className="seg-ctl" role="radiogroup" aria-label="Mesure">
-          {(Object.keys(O) as K[]).map(x => <button key={x} role="radio" aria-checked={k === x} className={k === x ? 'on' : ''} onClick={() => setK(x)}>{O[x][0]}</button>)}
-        </div>}>
+        <Segmented label="Mesure" value={k} onChange={setK} options={(Object.keys(O) as K[]).map(x => [x, O[x][0]] as const)} />}>
         <TimeChart data={hourRows(h, u, true)} series={O[k][1]} height={300} />
         <p className="legend">Valeurs horaires du modèle Open-Meteo (réanalyse des derniers jours).</p>
       </Card>

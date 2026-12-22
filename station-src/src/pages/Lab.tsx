@@ -1,5 +1,6 @@
+import {Segmented} from '../components/motion';
 import {Check, Clock, Dices, Search, Star} from 'lucide-react';
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useMemo, useState, type CSSProperties} from 'react';
 import {WxIcon} from '../components/ui';
 import {codeText} from '../lib/codes';
 import * as U from '../lib/units';
@@ -36,7 +37,7 @@ function Big({t}: {t: Theme}) {
     <div className="lab-big" data-theme={t.id} aria-label={`Aperçu du thème ${t.name}`}>
       <div className="app-bg" aria-hidden />
       <FxLayer fx={t.fx} off={settings.reducedMotion} key={t.id} />
-      <div className="lab-big-in">
+      <div className="lab-big-in" key={t.id}>
         <section className="hero card">
           <div className="hero-top"><div><h1 className="hero-place">{w?.place.name ?? 'Station'}</h1><p className="hero-date">Aperçu en direct</p></div><WxIcon code={c?.code ?? 2} day={c?.isDay ?? true} size={52} className="hero-ico" /></div>
           <Signature kind={t.signature} value={c ? U.temp(c.temperature, u) : '14'} unit={U.tempUnit(u)} />
@@ -72,7 +73,7 @@ export function Lab() {
   }, [q, f, settings.favorites, settings.recent]);
 
   const toggleFav = (id: string) => set({favorites: fav.has(id) ? settings.favorites.filter(x => x !== id) : [...settings.favorites, id]});
-  const apply = (id: string) => { switchTheme(id); setPeek(id); };
+  const apply = (id: string, e?: {clientX: number; clientY: number}) => { switchTheme(id, e); setPeek(id); };
   const pk = themeById(peek);
 
   return (
@@ -84,9 +85,9 @@ export function Lab() {
           <h3 className="lab-name">{pk.name}</h3>
           <p>{pk.desc}</p>
           <div className="lab-actions">
-            <button className="btn btn-primary" onClick={() => apply(pk.id)} disabled={pk.id === cur.id}>{pk.id === cur.id ? <><Check size={16} aria-hidden /> Appliqué</> : 'Appliquer ce thème'}</button>
+            <button className="btn btn-primary" onClick={e => apply(pk.id, e)} disabled={pk.id === cur.id}>{pk.id === cur.id ? <><Check size={16} aria-hidden /> Appliqué</> : 'Appliquer ce thème'}</button>
             <button className="btn" onClick={() => toggleFav(pk.id)} aria-pressed={fav.has(pk.id)}><Star size={16} aria-hidden fill={fav.has(pk.id) ? 'currentColor' : 'none'} /> {fav.has(pk.id) ? 'Favori' : 'Ajouter aux favoris'}</button>
-            <button className="btn" onClick={() => { const p = THEMES.filter(t => t.id !== cur.id); apply(p[Math.floor(Math.random() * p.length)].id); }}><Dices size={16} aria-hidden /> Au hasard</button>
+            <button className="btn" onClick={e => { const p = THEMES.filter(t => t.id !== cur.id); apply(p[Math.floor(Math.random() * p.length)].id, e); }}><Dices size={16} aria-hidden /> Au hasard</button>
           </div>
           {settings.recent.length > 0 && <p className="lab-recent"><Clock size={14} aria-hidden /> Récents : {settings.recent.slice(0, 5).map(id => <button key={id} className="chip" onClick={() => setPeek(id)}>{themeById(id).name}</button>)}</p>}
         </div>
@@ -94,17 +95,15 @@ export function Lab() {
 
       <div className="lab-tools">
         <label className="lab-search"><Search size={16} aria-hidden /><input value={q} onChange={e => setQ(e.target.value)} placeholder="Chercher un thème…" aria-label="Chercher un thème" /></label>
-        <div className="seg-ctl wrap" role="radiogroup" aria-label="Catégorie">
-          {(['Tous', 'Favoris', 'Récents', ...CATEGORIES] as Filter[]).map(x => <button key={x} role="radio" aria-checked={f === x} className={f === x ? 'on' : ''} onClick={() => setF(x)}>{x}</button>)}
-        </div>
+        <Segmented wrap label="Catégorie" value={f} onChange={setF} options={(['Tous', 'Favoris', 'Récents', ...CATEGORIES] as Filter[]).map(x => [x, x] as const)} />
         <span className="muted">{list.length} thème{list.length > 1 ? 's' : ''}</span>
       </div>
 
       {list.length ? (
         <ul className="lab-grid">
-          {list.map(t => (
-            <li key={t.id} className={'lab-item' + (t.id === cur.id ? ' cur' : '') + (t.id === peek ? ' peek' : '')}>
-              <button className="lab-pick" onClick={() => setPeek(t.id)} onDoubleClick={() => apply(t.id)} onMouseEnter={() => setPeek(t.id)} onFocus={() => setPeek(t.id)} aria-label={`Aperçu : ${t.name}`}>
+          {list.map((t, i) => (
+            <li key={t.id} style={{'--i': Math.min(i, 20)} as CSSProperties} className={'lab-item' + (t.id === cur.id ? ' cur' : '') + (t.id === peek ? ' peek' : '')}>
+              <button className="lab-pick" onClick={() => setPeek(t.id)} onDoubleClick={e => apply(t.id, e)} onMouseEnter={() => setPeek(t.id)} onFocus={() => setPeek(t.id)} aria-label={`Aperçu : ${t.name}`}>
                 <Mini t={t} />
               </button>
               <div className="lab-meta">
