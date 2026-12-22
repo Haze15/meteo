@@ -36,7 +36,7 @@ Deux remplacements ont lieu pendant l'assemblage :
 ```
 src/
 ├─ page/        head.html (début du <style>, polices) · body.html (HTML de l'écran, début du <script>)
-├─ css/         themes-a.css, themes-b.css, themes-c.css (styles publics) · special.css (secrets, roll, cinématiques, impact frames)
+├─ css/         themes-a.css, themes-b.css, themes-c.css (styles publics) · special.css (secrets, roll, cinématiques, impact frames) · transitions.css (l'entrée animée propre à chaque style)
 ├─ shared/      config.js (valeurs par défaut, liste des styles, accès au serveur) · sound.js (moteur audio WebAudio)
 ├─ screen/      le code de l'écran
 │   core.js        réglages, normalisation, rendu de base, registre des styles (SIG)
