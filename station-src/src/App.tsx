@@ -1,6 +1,8 @@
 import {Activity, BarChart3, CalendarDays, Cpu, FlaskConical, History as HistoryI, LayoutDashboard, Map as MapI, Menu, Radar as RadarI, Settings as SettingsI, Shuffle, X, type LucideIcon} from 'lucide-react';
 import {lazy, Suspense, useEffect, useState} from 'react';
+import {useGlider} from './components/motion';
 import {PlaceSearch} from './components/PlaceSearch';
+import {Skeleton} from './components/Skeleton';
 import {ErrorBox, Loading} from './components/ui';
 import {PAGES, useRoute, type Page} from './hooks/useRoute';
 import {Climate} from './pages/Climate';
@@ -36,12 +38,13 @@ export function App() {
   const th = themeById(settings.theme);
   const switchTheme = useThemeSwitch();
   const motion = !settings.reducedMotion;
+  const [navRef, navGlide] = useGlider<HTMLElement>(page);
 
   useEffect(() => { loadFont(th); document.documentElement.dataset.theme = th.id; document.documentElement.style.colorScheme = th.dark ? 'dark' : 'light'; }, [th]);
   useEffect(() => { setMenu(false); document.title = `${NAV[page][0]} · Station météo`; }, [page]);
 
   const view = (() => {
-    if (!weather && !STANDALONE.includes(page)) return status === 'error' ? <ErrorBox text={error} onRetry={refresh} /> : <Loading />;
+    if (!weather && !STANDALONE.includes(page)) return status === 'error' ? <ErrorBox text={error} onRetry={refresh} /> : <Skeleton />;
     switch (page) {
       case 'live': return <Live />;
       case 'forecast': return <Forecast />;
@@ -63,7 +66,8 @@ export function App() {
       <a href="#main" className="skip">Aller au contenu</a>
       <aside className={'side' + (menu ? ' open' : '')} aria-label="Navigation">
         <div className="brand"><span className="brand-dot" aria-hidden />Station<b>météo</b></div>
-        <nav>
+        <nav ref={navRef}>
+          <i className="glider nav-glider" style={navGlide} aria-hidden />
           {PAGES.map(p => {
             const [n, I] = NAV[p];
             return <a key={p} href={'#/' + p} className={'nav' + (p === page ? ' on' : '')} aria-current={p === page ? 'page' : undefined}><I size={18} aria-hidden /><span>{n}</span></a>;
@@ -80,9 +84,9 @@ export function App() {
           <span className={'status status-' + (stale ? 'stale' : status)} role="status" title={stale ? error : undefined}>
             {status === 'loading' ? 'Mise à jour…' : stale ? 'Hors ligne' : status === 'ok' ? 'À jour' : ''}
           </span>
-          <button className="icon-btn" title="Thème au hasard" aria-label="Thème au hasard" onClick={() => {
+          <button className="icon-btn" title="Thème au hasard" aria-label="Thème au hasard" onClick={e => {
             const pool = THEMES.filter(t => t.id !== th.id);
-            switchTheme(pool[Math.floor(Math.random() * pool.length)].id);
+            switchTheme(pool[Math.floor(Math.random() * pool.length)].id, e);
           }}><Shuffle size={18} /></button>
         </header>
         {stale && <div className="banner" role="alert">Pas de connexion : dernières données connues affichées. ({error})</div>}
