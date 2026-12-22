@@ -18,7 +18,7 @@
   .btn, .seg-ctl button, .icon-btn { background: #c0c0c0; border: 0; border-radius: 0; box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080; }
   .btn:active, .seg-ctl button.on { box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #fff; background: #dfdfdf; color: #000; transform: none; }
   .side { border-right: 2px solid #808080; }
-  .nav.on { background: #000080; color: #fff; box-shadow: none; }
+  .side { --nav-on-bg: #000080; --nav-on-fg: #fff; --nav-bar: none; } .nav-glider { border-radius: 0; }
   .top { background: #c0c0c0; }
   .window { background: #c0c0c0; box-shadow: var(--shadow); padding: 3px; }
   .window-bar { background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; }

@@ -9,6 +9,6 @@
 }
 @scope ([data-theme=hbc]) to ([data-theme]) {
   .nav { border: 1px solid transparent; }
-  .nav.on { border-color: var(--accent); background: rgba(74,163,255,.18); box-shadow: 0 0 12px rgba(74,163,255,.4); }
+  .side { --nav-on-bg: rgba(74,163,255,.18); --nav-bar: inset 0 0 0 1px var(--accent), 0 0 12px rgba(74,163,255,.4); }
   .side-foot::before { content: "IP 192.168.1.42 · v1.1.2 · "; }
 }

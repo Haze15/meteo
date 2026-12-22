@@ -11,7 +11,7 @@
 @scope ([data-theme=cyber]) to ([data-theme]) {
   .card { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); border-left: 3px solid var(--accent); }
   .card-t { color: var(--c2); } .card-t::before { content: "//"; color: var(--c3); }
-  .nav.on { box-shadow: inset 3px 0 0 var(--c3); color: var(--accent); }
+  .side { --nav-bar: inset 3px 0 0 var(--c3); --nav-on-fg: var(--accent); }
   .btn, .seg-ctl button.on { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
   .hero-place { text-shadow: 2px 0 var(--c3), -2px 0 var(--c2); }
   .big, .glitch { color: var(--accent); text-shadow: 0 0 18px rgba(252,238,10,.5); }

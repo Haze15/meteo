@@ -12,7 +12,7 @@
   :scope .app-bg { background: repeating-linear-gradient(0deg, rgba(15,56,15,.06) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(15,56,15,.06) 0 1px, transparent 1px 3px), #8bac0f; }
   .big { letter-spacing: 0; }
   .nav.on::before { content: "▶"; }
-  .nav.on { box-shadow: none; }
+  .side { --nav-bar: none; --nav-on-bg: #8bac0f; }
   .metric-v { font-size: 20px; }
   .mini-t { font-size: 28px; }
 }

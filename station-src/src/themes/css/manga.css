@@ -12,5 +12,5 @@
   .card-t { color: #111; font-family: "Dela Gothic One", sans-serif; font-size: 14px; }
   .bubble { background: #fff36b; border-width: 4px; }
   .hero::after { content: "ドン！"; position: absolute; right: 14px; top: 42%; font: 44px "Dela Gothic One", sans-serif; color: #e0115f; -webkit-text-stroke: 2px #111; transform: rotate(-10deg); }
-  .nav.on { background: #111; color: #fff36b; box-shadow: none; }
+  .side { --nav-on-bg: #111; --nav-on-fg: #fff36b; --nav-bar: none; }
 }

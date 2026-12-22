@@ -14,6 +14,6 @@
   .big small { color: var(--accent); }
   .brand-dot { border-radius: 0; box-shadow: none; }
   .hero::after { content: ""; position: absolute; right: 18px; bottom: 18px; width: 38px; height: 38px; background: var(--accent); }
-  .nav.on { background: #111; color: #fff; box-shadow: none; }
+  .side { --nav-on-bg: #111; --nav-on-fg: #fff; --nav-bar: none; }
   .wx { color: #111; }
 }

@@ -13,7 +13,7 @@
   .metric-v { font-size: 16px; }
   .metric::after { content: ""; display: block; height: 6px; margin-top: 6px; background: linear-gradient(90deg, var(--c3) 70%, #000 70%); border: 2px solid #000; }
   .nav.on::before { content: "▶"; color: var(--accent); }
-  .nav.on { box-shadow: none; }
+  .side { --nav-bar: none; --nav-on-bg: rgba(0,0,0,.3); }
   .window { border: 4px solid #fff; box-shadow: 0 0 0 4px #000; background: #1d2a8a; }
   .window-bar { background: #000; color: var(--accent); font-size: 10px; }
   .window-body b { font-size: 46px; }
