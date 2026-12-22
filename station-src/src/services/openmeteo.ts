@@ -128,6 +128,6 @@ export async function serverPlace(): Promise<Place | null> {
     const r = await fetch('https://raw.githubusercontent.com/Haze15/meteo/config/config.json', {cache: 'no-cache'});
     if (!r.ok) return null;
     const c = await r.json();
-    return typeof c.lat === 'number' && typeof c.lon === 'number' ? {name: c.name || 'Station', lat: c.lat, lon: c.lon} : null;
+    return typeof c.lat === 'number' && typeof c.lon === 'number' ? {name: String(c.name || '').trim() || 'Lycée Yves Thépot · Quimper', lat: c.lat, lon: c.lon} : null;   // nom vide = nom masqué sur l'écran
   } catch { return null; }
 }
