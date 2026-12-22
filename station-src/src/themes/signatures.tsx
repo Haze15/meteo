@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import type {Signature as Kind} from './registry';
 import {useStation} from '../store';
+import {Roll} from '../components/motion';
 
 /* Composants signature : la façon dont chaque thème affiche la température actuelle. */
 
@@ -73,20 +74,20 @@ export function Signature({kind, value, unit}: {kind: Kind; value: string; unit:
       case 'seg': return <span className="seg-wrap"><Seven text={value.padStart(3, ' ')} /><span className="seg-u">{unit}</span></span>;
       case 'term': return <span className="term">$ temp --now<br /><Typed text={`> ${value}${unit}`} /></span>;
       case 'dial': return <Dial c={c?.temperature ?? null} value={value} unit={unit} />;
-      case 'ring': return <span className="ring"><svg viewBox="0 0 120 120" aria-hidden><circle cx="60" cy="60" r="54" className="ring-a" /><circle cx="60" cy="60" r="46" className="ring-b" /><circle cx="60" cy="60" r="38" className="ring-c" /></svg><b className="num">{value}<small>{unit}</small></b></span>;
-      case 'port': return <span className="port"><span className="port-glass"><b className="num">{value}<small>{unit}</small></b></span></span>;
+      case 'ring': return <span className="ring"><svg viewBox="0 0 120 120" aria-hidden><circle cx="60" cy="60" r="54" className="ring-a" /><circle cx="60" cy="60" r="46" className="ring-b" /><circle cx="60" cy="60" r="38" className="ring-c" /></svg><b className="num"><Roll text={value} /><small>{unit}</small></b></span>;
+      case 'port': return <span className="port"><span className="port-glass"><b className="num"><Roll text={value} /><small>{unit}</small></b></span></span>;
       case 'chars': return <span className="chars">{[...value, '°'].map((ch, i) => <span key={i} style={{animationDelay: `${i * .17}s`}}>{ch}</span>)}</span>;
       case 'glitch': return <span className="glitch num" data-t={`${value}°`}>{value}°</span>;
-      case 'headline': return <span className="headline"><small>Édition spéciale</small><b className="num">{value}°</b><em>{(c?.temperature ?? 0) >= 25 ? 'Chaleur sur la ville !' : (c?.temperature ?? 0) <= 0 ? 'Le gel saisit la région !' : 'Le temps du jour'}</em></span>;
-      case 'wanted': return <span className="wanted"><small>Wanted</small><b className="num">{value}°</b><em>Récompense : du beau temps</em></span>;
-      case 'window': return <span className="window"><span className="window-bar">Température<i>×</i></span><span className="window-body"><b className="num">{value}{unit}</b></span></span>;
-      case 'bubble': return <span className="bubble"><b className="num">{value}°</b></span>;
+      case 'headline': return <span className="headline"><small>Édition spéciale</small><b className="num"><Roll text={value} />°</b><em>{(c?.temperature ?? 0) >= 25 ? 'Chaleur sur la ville !' : (c?.temperature ?? 0) <= 0 ? 'Le gel saisit la région !' : 'Le temps du jour'}</em></span>;
+      case 'wanted': return <span className="wanted"><small>Wanted</small><b className="num"><Roll text={value} />°</b><em>Récompense : du beau temps</em></span>;
+      case 'window': return <span className="window"><span className="window-bar">Température<i>×</i></span><span className="window-body"><b className="num"><Roll text={value} />{unit}</b></span></span>;
+      case 'bubble': return <span className="bubble"><b className="num"><Roll text={value} />°</b></span>;
       case 'metar': {
         const w = weather?.current;
         const met = w ? `${String(Math.round(w.windDir ?? 0)).padStart(3, '0')}${String(Math.round((w.windSpeed ?? 0) / 1.852)).padStart(2, '0')}KT ${w.temperature != null ? (w.temperature < 0 ? 'M' : '') + String(Math.abs(Math.round(w.temperature))).padStart(2, '0') : '//'}/${w.dewPoint != null ? (w.dewPoint < 0 ? 'M' : '') + String(Math.abs(Math.round(w.dewPoint))).padStart(2, '0') : '//'} Q${w.pressure != null ? Math.round(w.pressure) : '////'}` : '';
-        return <span className="metar"><b className="num">{value}<small>{unit}</small></b><code>{met}</code></span>;
+        return <span className="metar"><b className="num"><Roll text={value} /><small>{unit}</small></b><code>{met}</code></span>;
       }
-      default: return <span className="big num">{value}<small>{unit === '°C' || unit === '°F' ? '°' : unit}</small></span>;
+      default: return <span className="big num"><Roll text={value} /><small>{unit === '°C' || unit === '°F' ? '°' : unit}</small></span>;
     }
   })();
   return <div className={'sig sig-' + kind} role="img" aria-label={'Température ' + label}>{body}</div>;
